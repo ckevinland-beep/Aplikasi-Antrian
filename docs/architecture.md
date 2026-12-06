@@ -1,4 +1,4 @@
-# QueueApp — Architecture Documentation
+﻿# QueueApp â€” Architecture Documentation
 
 ## 1. Gambaran Umum
 
@@ -53,9 +53,9 @@ Petugas dapat:
 
 Login pada tahap ini masih berupa simulasi validasi formulir dan navigasi. Autentikasi sungguhan, otorisasi pengguna, dan JWT belum diterapkan.
 
-## 4. Perkembangan Arsitektur Week 01–11
+## 4. Perkembangan Arsitektur Week 01â€“11
 
-### 4.1 Week 01 — Discovery & Environment
+### 4.1 Week 01 â€” Discovery & Environment
 
 Tahap pertama berfokus pada persiapan lingkungan pengembangan. Docker Compose digunakan untuk menjalankan tiga layanan utama:
 
@@ -65,42 +65,42 @@ Tahap pertama berfokus pada persiapan lingkungan pengembangan. Docker Compose di
 
 Pada tahap awal, aplikasi masih berupa placeholder. Tujuannya adalah memastikan lingkungan pengembangan berjalan sebelum fitur aplikasi dibangun.
 
-### 4.2 Week 02 — Requirements & System Design
+### 4.2 Week 02 â€” Requirements & System Design
 
 Tahap ini berfokus pada pendefinisian masalah, kebutuhan pengguna, ruang lingkup aplikasi, dan rancangan awal sistem.
 
 Dokumentasi kebutuhan menjadi dasar untuk menentukan fitur, peran pengguna, batas MVP, serta fitur yang belum dikerjakan pada tahap awal.
 
-### 4.3 Week 03 — UI/UX & HTML
+### 4.3 Week 03 â€” UI/UX & HTML
 
 Struktur antarmuka dibuat menggunakan HTML semantik dengan empat halaman awal:
 
-- `index.html` — Antrean Saat Ini.
-- `take-queue.html` — Ambil Nomor Antrean.
-- `admin-login.html` — Login Petugas.
-- `admin-dashboard.html` — Dashboard Petugas.
+- `index.html` â€” Antrean Saat Ini.
+- `take-queue.html` â€” Ambil Nomor Antrean.
+- `admin-login.html` â€” Login Petugas.
+- `admin-dashboard.html` â€” Dashboard Petugas.
 
 Tahap ini berfokus pada struktur konten, label formulir, tabel, navigasi, dan aksesibilitas dasar.
 
-### 4.4 Week 04 — CSS & Responsive Design
+### 4.4 Week 04 â€” CSS & Responsive Design
 
 CSS ditambahkan untuk membentuk tampilan aplikasi yang lebih teratur dan responsif.
 
 Pendekatan mobile-first digunakan agar antarmuka dapat digunakan pada layar kecil maupun besar. Komponen seperti formulir, tombol, navigasi, dan tabel disesuaikan agar lebih mudah digunakan.
 
-### 4.5 Week 05 — JavaScript
+### 4.5 Week 05 â€” JavaScript
 
 JavaScript ditambahkan untuk menangani perilaku interaktif aplikasi, termasuk pengambilan nomor, perubahan status antrean, validasi formulir, dan interaksi dashboard.
 
 Logika antrean dipisahkan dari kode tampilan agar aturan bisnis dapat digunakan kembali dan lebih mudah dirawat.
 
-### 4.6 Week 06 — React + Vite
+### 4.6 Week 06 â€” React + Vite
 
 Antarmuka mulai diintegrasikan menggunakan React dan Vite. Komponen dan halaman disusun menjadi bagian-bagian yang lebih mudah digunakan kembali.
 
 Pengelolaan data antrean menggunakan fungsi dan hook agar perubahan data dapat ditampilkan kembali pada antarmuka.
 
-### 4.7 Week 07 — React Integration & Routing
+### 4.7 Week 07 â€” React Integration & Routing
 
 Aplikasi menggunakan satu dokumen HTML dan React Router untuk berpindah halaman tanpa memuat ulang seluruh dokumen.
 
@@ -108,7 +108,7 @@ Aplikasi menggunakan satu dokumen HTML dan React Router untuk berpindah halaman 
 
 Pada tahap ini, operasi data masih menggunakan penyimpanan lokal dan belum memanggil REST API sungguhan.
 
-### 4.8 Week 08 — UTS / Web MVP Checkpoint
+### 4.8 Week 08 â€” UTS / Web MVP Checkpoint
 
 Checkpoint Week 08 menyempurnakan alur utama Web MVP dan aturan pemanggilan antrean.
 
@@ -118,7 +118,7 @@ Penanganan aksi juga dipisahkan dari proses penyegaran daftar agar kegagalan pen
 
 Pada tahap ini, data antrean masih dikelola melalui penyimpanan lokal di browser.
 
-### 4.9 Week 09 — Node.js + Express
+### 4.9 Week 09 â€” Node.js + Express
 
 Week 09 berfokus pada pembangunan backend menggunakan Node.js dan Express.
 
@@ -134,7 +134,7 @@ Backend menyediakan endpoint `GET /api/health` dan `GET /api/queues`. Pada tahap
 
 Frontend dan backend belum terintegrasi, sehingga frontend masih menggunakan penyimpanan lokal untuk operasi antrean.
 
-### 4.10 Week 10 — MySQL Database Integration
+### 4.10 Week 10 â€” MySQL Database Integration
 
 Week 10 melanjutkan pengembangan backend dengan mengintegrasikan database MySQL.
 
@@ -142,7 +142,7 @@ Penyimpanan data antrean dikembangkan dari mock data di memori server menjadi pe
 
 Dengan integrasi ini, data antrean tidak lagi hanya bergantung pada proses server yang sedang berjalan.
 
-### 4.11 Week 11 — REST API
+### 4.11 Week 11 â€” REST API
 
 Week 11 berfokus pada penyelesaian REST API dan integrasi frontend dengan backend.
 
@@ -163,6 +163,23 @@ Frontend menggunakan `queueApi.js` untuk mengirim HTTP request ke backend. Data 
 
 Konfigurasi CORS diterapkan menggunakan variabel lingkungan `WEB_ORIGIN` agar backend hanya mengizinkan origin frontend yang telah dikonfigurasi.
 
+
+### 4.12 Week 12 — React Native + Expo
+
+Week 12 berfokus pada pengembangan aplikasi mobile QueueApp menggunakan React Native dan Expo SDK 57.
+
+Aplikasi mobile menyediakan tiga layar utama:
+- **Antrean Saat Ini:** menampilkan antrean yang sedang dipanggil dan daftar antrean menunggu.
+- **Ambil Nomor:** memungkinkan pengunjung membuat nomor antrean baru.
+- **Nomor Saya:** menampilkan status dan posisi antrean milik pengunjung.
+
+Navigasi antarlayar menggunakan React Navigation. Pengelolaan data antrean dilakukan melalui hook `useQueue.js`, sedangkan komunikasi dengan backend menggunakan `queueApi.js`.
+
+Aplikasi mobile menggunakan REST API yang sama dengan frontend web. ID antrean milik pengunjung disimpan menggunakan AsyncStorage agar tetap tersedia setelah aplikasi ditutup dan dibuka kembali.
+
+Aplikasi mobile dijalankan melalui Expo Go atau emulator Android dan tidak menjadi layanan tambahan dalam Docker Compose. Backend dan MySQL tetap dijalankan melalui Docker Compose.
+
+Pada tahap ini, konfigurasi CORS tetap ditujukan untuk klien web berbasis browser. Request dari aplikasi React Native native tidak tunduk pada pembatasan CORS browser.
 ## 5. Teknologi yang Digunakan
 
 - **Docker Compose:** menjalankan lingkungan pengembangan dan layanan aplikasi.
@@ -178,6 +195,10 @@ Konfigurasi CORS diterapkan menggunakan variabel lingkungan `WEB_ORIGIN` agar ba
 - **Vite:** menjalankan server pengembangan dan proses build.
 - **React Router:** mengelola navigasi sisi klien.
 - **localStorage:** menyimpan ID antrean milik pengunjung pada browser.
+- **React Native:** membangun aplikasi mobile berbasis komponen.
+- **Expo SDK 57:** menyediakan lingkungan pengembangan dan menjalankan aplikasi mobile.
+- **React Navigation:** mengelola navigasi antarlayar mobile.
+- **AsyncStorage:** menyimpan ID antrean milik pengunjung pada perangkat mobile.
 
 ## 6. Arsitektur Sistem
 
@@ -412,15 +433,55 @@ Frontend mengirim permintaan melalui `fetch()` pada `queueApi.js`. Backend mener
 
 Hasil operasi dikembalikan dalam response API. Frontend kemudian memperbarui state melalui `useQueue.js` agar tampilan mencerminkan data terbaru.
 
+### 6.6 Arsitektur Mobile
+
+```text
+Perangkat Android / Expo Go
+          |
+          v
+      mobile/App.js
+          |
+          v
+   React Navigation
+          |
+          +-- QueueHomeScreen
+          +-- TakeQueueScreen
+          +-- MyQueueScreen
+          |
+          v
+       useQueue.js
+          |
+          +-- queueApi.js
+          |       |
+          |       v
+          |   Express REST API
+          |
+          +-- queue.js
+          |
+          +-- storage.js
+                  |
+                  v
+              AsyncStorage
+
+Aplikasi mobile menggunakan `queueApi.js` untuk berkomunikasi dengan backend melalui HTTP. Data antrean tetap berasal dari REST API.
+
+`useQueue.js` mengelola state antrean dan menyediakan data serta fungsi yang digunakan oleh ketiga layar mobile.
+
+`queue.js` menyediakan helper untuk membaca dan menghitung informasi antrean. `storage.js` menggunakan AsyncStorage untuk menyimpan ID antrean milik pengunjung.
+
+Alamat API dikonfigurasi melalui variabel `EXPO_PUBLIC_API_URL`. Pada perangkat fisik, alamat tersebut harus mengarah ke alamat IP komputer yang menjalankan backend. Pada emulator Android, alamat host dapat menggunakan `10.0.2.2`.
+
+Aplikasi mobile tidak mengakses MySQL secara langsung. Seluruh operasi data tetap melewati Express REST API.
+
 ## 7. Routing Frontend
 
 Aplikasi menggunakan empat path utama dan satu rute cadangan:
 
-- `/` — melihat antrean saat ini.
-- `/queue` — mengambil nomor antrean.
-- `/admin/login` — masuk sebagai petugas.
-- `/admin/dashboard` — mengelola antrean.
-- `*` — menampilkan halaman Not Found untuk alamat yang tidak terdaftar.
+- `/` â€” melihat antrean saat ini.
+- `/queue` â€” mengambil nomor antrean.
+- `/admin/login` â€” masuk sebagai petugas.
+- `/admin/dashboard` â€” mengelola antrean.
+- `*` â€” menampilkan halaman Not Found untuk alamat yang tidak terdaftar.
 
 Navigasi dikelola oleh React Router tanpa memuat ulang seluruh dokumen HTML.
 
@@ -564,10 +625,10 @@ const API_URL =
 
 Fungsi yang digunakan frontend saat ini:
 
-- `ambilDaftarAntrean()` — mengambil daftar antrean.
-- `buatAntrean()` — membuat antrean baru.
-- `panggilAntreanBerikutnya()` — memanggil antrean berikutnya.
-- `selesaikanAntrean(id)` — menyelesaikan antrean berdasarkan ID.
+- `ambilDaftarAntrean()` â€” mengambil daftar antrean.
+- `buatAntrean()` â€” membuat antrean baru.
+- `panggilAntreanBerikutnya()` â€” memanggil antrean berikutnya.
+- `selesaikanAntrean(id)` â€” menyelesaikan antrean berdasarkan ID.
 
 Jika request gagal karena masalah jaringan atau response API menunjukkan kesalahan, `GalatApi` digunakan untuk menyampaikan kode dan pesan galat kepada frontend.
 
@@ -592,12 +653,12 @@ Setelah operasi berhasil, hook mencoba mengambil daftar terbaru dari backend. Ke
 
 Fungsi yang tersedia meliputi:
 
-- `currentCalled()` — membaca antrean yang sedang dipanggil.
-- `nextInLine()` — membaca antrean berikutnya.
-- `waitingQueues()` — membaca antrean yang menunggu.
-- `myQueue()` — membaca antrean milik pengunjung.
-- `findQueue()` — mencari antrean berdasarkan ID.
-- `summary()` — menghitung ringkasan jumlah antrean berdasarkan status.
+- `currentCalled()` â€” membaca antrean yang sedang dipanggil.
+- `nextInLine()` â€” membaca antrean berikutnya.
+- `waitingQueues()` â€” membaca antrean yang menunggu.
+- `myQueue()` â€” membaca antrean milik pengunjung.
+- `findQueue()` â€” mencari antrean berdasarkan ID.
+- `summary()` â€” menghitung ringkasan jumlah antrean berdasarkan status.
 
 Pada implementasi Week 11, berkas ini berfungsi sebagai kumpulan helper pembacaan data, bukan sebagai tempat penyimpanan utama atau pengelola perubahan data antrean.
 
@@ -613,8 +674,8 @@ queueapp.nomor-saya.v2
 
 Fungsi yang tersedia:
 
-- `muatNomorSaya()` — membaca ID antrean dari `localStorage`.
-- `simpanNomorSaya(id)` — menyimpan ID antrean ke `localStorage`.
+- `muatNomorSaya()` â€” membaca ID antrean dari `localStorage`.
+- `simpanNomorSaya(id)` â€” menyimpan ID antrean ke `localStorage`.
 
 Daftar antrean utama tetap disimpan pada database MySQL melalui backend.
 
@@ -843,6 +904,10 @@ Arsitektur QueueApp berkembang dari aplikasi frontend sederhana menjadi aplikasi
 
 Pada Week 09, backend mulai dibangun menggunakan Express dengan data mock di memori server. Pada Week 10, penyimpanan antrean diintegrasikan dengan database MySQL. Pada Week 11, frontend dan backend dihubungkan melalui REST API.
 
-Arsitektur saat ini memisahkan tanggung jawab frontend, backend, dan database. Frontend mengelola tampilan dan state melalui React, backend memproses request serta aturan bisnis melalui Express, sedangkan MySQL menyimpan data antrean secara terpusat.
+Arsitektur saat ini memisahkan tanggung jawab frontend web, aplikasi mobile, backend, dan database. Frontend web menggunakan React, sedangkan aplikasi mobile menggunakan React Native dan Expo. Keduanya mengakses backend melalui REST API Express, sementara MySQL menyimpan data antrean secara terpusat.
 
 Pemisahan tersebut menjadi dasar pengembangan QueueApp selanjutnya, termasuk penerapan autentikasi petugas, otorisasi, dan penyempurnaan pengujian sistem.
+
+
+
+

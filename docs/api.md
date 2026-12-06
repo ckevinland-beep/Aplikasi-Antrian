@@ -7,7 +7,7 @@ Dokumentasi kontrak REST API QueueApp — Minggu 11.
 - **Base URL:** `http://localhost:3001/api`
 - **Format komunikasi:** JSON
 - **Content-Type:** `application/json`
-- **CORS:** Origin frontend diatur melalui variabel lingkungan `WEB_ORIGIN`.
+- **CORS:** Origin klien web berbasis browser diatur melalui variabel lingkungan `WEB_ORIGIN`. Aplikasi React Native native tidak memerlukan penambahan origin ke konfigurasi CORS karena request `fetch` native tidak tunduk pada pembatasan CORS browser. Aplikasi tetap harus dapat menjangkau alamat server API melalui jaringan.
 - **Autentikasi:** Belum diterapkan pada tahap Minggu 11.
 
 Seluruh endpoint API menggunakan prefix `/api`.

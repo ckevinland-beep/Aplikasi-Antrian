@@ -1,8 +1,8 @@
-# QueueApp Milestone Tracker
+﻿# QueueApp Milestone Tracker
 
 Dokumen ini mencatat perkembangan QueueApp berdasarkan tahapan praktikum Minggu 01 sampai Minggu 11. Status setiap milestone disesuaikan dengan implementasi, pengujian, dan hasil verifikasi yang telah dilakukan.
 
-## Week 01 — Discovery & Environment
+## Week 01 â€” Discovery & Environment
 
 ### Status
 
@@ -28,7 +28,7 @@ Dokumen ini mencatat perkembangan QueueApp berdasarkan tahapan praktikum Minggu 
 
 Lingkungan pengembangan awal berhasil dijalankan menggunakan Docker Compose.
 
-## Week 02 — Requirements & Perancangan
+## Week 02 â€” Requirements & Perancangan
 
 ### Status
 
@@ -46,7 +46,7 @@ Periksa `docs/requirements.md`, `PRD.md`, serta berkas perancangan yang diwajibk
 
 Bagian ini masih memerlukan pemeriksaan terhadap berkas dan checkpoint Week 02 yang tersedia di repository.
 
-## Week 03 — UI/UX + HTML
+## Week 03 â€” UI/UX + HTML
 
 ### Status
 
@@ -70,7 +70,7 @@ Bagian ini masih memerlukan pemeriksaan terhadap berkas dan checkpoint Week 02 y
 
 Empat halaman dasar aplikasi tersedia untuk dilanjutkan ke tahap styling.
 
-## Week 04 — CSS & Responsive Design
+## Week 04 â€” CSS & Responsive Design
 
 ### Status
 
@@ -93,7 +93,7 @@ Empat halaman dasar aplikasi tersedia untuk dilanjutkan ke tahap styling.
 
 Halaman aplikasi memiliki styling dan layout responsif sebagai dasar penambahan interaksi.
 
-## Week 05 — JavaScript Foundation
+## Week 05 â€” JavaScript Foundation
 
 ### Status
 
@@ -119,7 +119,7 @@ Halaman aplikasi memiliki styling dan layout responsif sebagai dasar penambahan 
 
 Prototipe antrean interaktif dapat digunakan dan data antrean dapat bertahan setelah halaman dimuat ulang melalui `localStorage`.
 
-## Week 06 — React + Vite
+## Week 06 â€” React + Vite
 
 ### Status
 
@@ -154,7 +154,7 @@ Prototipe antrean interaktif dapat digunakan dan data antrean dapat bertahan set
 
 Frontend QueueApp telah dimigrasikan ke React dan Vite. Pada tahap Week 06, aplikasi menggunakan beberapa entry HTML. Struktur tersebut kemudian dikembangkan pada Week 07 menjadi satu `index.html` dengan React Router.
 
-## Week 07 — React Integration & Routing
+## Week 07 â€” React Integration & Routing
 
 ### Status Implementasi
 
@@ -194,7 +194,7 @@ Frontend QueueApp telah dimigrasikan ke React dan Vite. Pada tahap Week 06, apli
 
 QueueApp menggunakan React Router untuk mengelola perpindahan halaman melalui satu dokumen HTML. Pengelolaan state antrean dipusatkan di React, sedangkan lapisan data menggunakan Promise untuk mengelola operasi data. Data masih dikelola secara lokal dan belum menggunakan API server sungguhan maupun database terpusat.
 
-## Week 08 — UTS / Web MVP
+## Week 08 â€” UTS / Web MVP
 
 ### Status Implementasi
 
@@ -242,7 +242,7 @@ QueueApp menggunakan React Router untuk mengelola perpindahan halaman melalui sa
 
 Pengujian demo Week 08 telah diselesaikan. Implementasi Web MVP dan dokumentasi telah diperbarui. Tag `week-08` telah dibuat dan di-push sebagai penanda checkpoint UTS.
 
-## Week 09 — Node.js + Express
+## Week 09 â€” Node.js + Express
 
 ### Status Implementasi
 
@@ -291,7 +291,7 @@ Pada tahap ini, data antrean backend masih menggunakan data mock di memori serve
 
 Implementasi Week 09 telah diselesaikan dan digabungkan ke jalur pengembangan utama sebelum pengerjaan Week 10.
 
-## Week 10 — MySQL Database Integration
+## Week 10 â€” MySQL Database Integration
 
 ### Status Implementasi
 
@@ -308,7 +308,7 @@ Week 10 melanjutkan backend Express dari Week 09 dengan integrasi database MySQL
 
 Perubahan Week 10 telah digabungkan melalui Pull Request #9 dan tag `week-10` telah dibuat.
 
-## Week 11 — REST API
+## Week 11 â€” REST API
 
 ### Status Implementasi Backend
 
@@ -382,7 +382,69 @@ Konfigurasi CORS membatasi origin frontend melalui variabel lingkungan `WEB_ORIG
 
 Dokumentasi kontrak API, README, dokumentasi arsitektur, dan milestone telah diperbarui. Pengujian API dan pemeriksaan halaman frontend telah dilakukan. Jalur sukses endpoint pemanggilan antrean berikutnya belum diuji secara terpisah untuk menghindari perubahan data antrean lain selama pengujian.
 
-## Ringkasan Week 01–11
+## Week 12 — React Native + Expo
+
+### Status Implementasi
+
+- [x] Aplikasi mobile diinisialisasi menggunakan Expo SDK 57.
+- [x] React Native dan Expo dikonfigurasi sesuai versi modul.
+- [x] React Navigation dan AsyncStorage ditambahkan.
+- [x] Konfigurasi API mobile dibuat melalui environment variable.
+- [x] API mobile dihubungkan dengan REST API backend Week 11.
+- [x] Helper status dan pengolahan antrean dibuat.
+- [x] Penyimpanan ID antrean pengunjung menggunakan AsyncStorage diterapkan.
+- [x] State antrean dikelola melalui hook dan context.
+- [x] Komponen tombol utama, badge status, dan data state dibuat.
+- [x] Layar antrean saat ini dibuat.
+- [x] Layar pengambilan nomor antrean dibuat.
+- [x] Layar nomor saya dibuat.
+- [x] Navigasi antarhalaman mobile diterapkan.
+- [x] Build Android berhasil diperiksa melalui Expo export.
+
+### Berkas Utama
+
+- `mobile/package.json`
+- `mobile/app.json`
+- `mobile/index.js`
+- `mobile/src/api/queueApi.js`
+- `mobile/src/queue.js`
+- `mobile/src/storage.js`
+- `mobile/src/theme.js`
+- `mobile/src/useQueue.js`
+- `mobile/src/components/`
+- `mobile/src/screens/`
+- `mobile/App.js`
+
+### Dokumentasi dan Konfigurasi
+
+- [x] `docs/mobile-dev.md` dibuat.
+- [x] `docs/api.md` diperbarui mengenai CORS dan aplikasi native.
+- [ ] Komentar konfigurasi CORS pada backend diperiksa dan diperbarui.
+- [ ] README dan MILESTONE diperiksa kembali setelah seluruh pekerjaan Week 12 selesai.
+- [ ] Panduan Expo Go dan emulator diverifikasi melalui pengujian perangkat.
+- [ ] Seluruh perubahan disimpan dalam Git.
+
+### Verifikasi
+
+- [x] Dependency Expo SDK 57 diperiksa.
+- [x] Struktur file dan import aplikasi diperiksa melalui Expo bundler.
+- [x] `npx.cmd expo export --platform android` berhasil.
+- [ ] Backend dapat diakses dari perangkat mobile.
+- [ ] Pengunjung dapat melihat antrean melalui aplikasi mobile.
+- [ ] Pengunjung dapat mengambil nomor antrean dan melihatnya pada aplikasi web.
+- [ ] Nomor antrean dan posisi antrean dapat dilihat pada layar Nomor Saya.
+- [ ] ID antrean tetap tersimpan setelah aplikasi ditutup dan dibuka kembali.
+- [ ] Badge status tampil dengan posisi yang benar.
+
+### Hasil
+
+Week 12 mengembangkan QueueApp dengan aplikasi mobile menggunakan React Native dan Expo. Aplikasi menggunakan REST API backend yang telah dikembangkan pada Week 11 sehingga data antrean tetap dikelola oleh server dan database MySQL.
+
+Aplikasi menyediakan tiga layar utama, yaitu antrean saat ini, pengambilan nomor, dan nomor saya. ID antrean pengunjung disimpan secara lokal menggunakan AsyncStorage agar dapat ditemukan kembali.
+
+Build Android berhasil melalui Expo export. Pengujian langsung menggunakan Expo Go atau emulator serta verifikasi alur lengkap pada perangkat masih perlu dilakukan sebelum checkpoint Week 12 dinyatakan selesai.
+
+## Ringkasan Week 01â€“11
 
 | Minggu | Materi | Status |
 |---|---|---|
@@ -397,6 +459,7 @@ Dokumentasi kontrak API, README, dokumentasi arsitektur, dan milestone telah dip
 | Week 09 | Node.js + Express | Implementasi selesai dan digabungkan |
 | Week 10 | MySQL Database Integration | Selesai; PR #9 digabungkan dan tag `week-10` dibuat |
 | Week 11 | REST API | Implementasi, dokumentasi, dan pengujian utama selesai |
+| Week 12 | React Native + Expo | Implementasi mobile dan build Android selesai; pengujian perangkat menunggu |
 
 ## Catatan
 
