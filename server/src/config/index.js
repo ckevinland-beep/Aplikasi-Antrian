@@ -1,4 +1,4 @@
-/* Membaca satu variabel angka. Bila kosong atau bukan angka, pakai default. */
+﻿/* Membaca satu variabel angka. Bila kosong atau bukan angka, pakai default. */
 function angka(nilai, bawaan) {
     const hasil = Number.parseInt(nilai, 10);
     return Number.isInteger(hasil) ? hasil : bawaan;
@@ -32,7 +32,8 @@ export const config = Object.freeze({
         password: wajib('DB_PASSWORD'),
     }),
 
-    // Daftar origin web yang diizinkan mengakses API.
+    // Daftar origin klien web berbasis browser yang diizinkan mengakses API.
+    // React Native native tidak memerlukan penambahan origin ke daftar CORS.
     webOrigins: Object.freeze(
         (process.env.WEB_ORIGIN || 'http://localhost:5173')
             .split(',')
@@ -40,3 +41,4 @@ export const config = Object.freeze({
             .filter(Boolean)
     ),
 });
+
