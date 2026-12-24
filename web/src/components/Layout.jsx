@@ -11,13 +11,13 @@ const HALAMAN_PETUGAS = [
   { to: '/', label: 'Antrean Saat Ini' },
   { to: '/queue', label: 'Ambil Nomor' },
   { to: '/admin/dashboard', label: 'Dashboard Petugas' },
-  { to: '/admin/login', label: 'Keluar' },
 ];
 
 export default function Layout({
   judul,
   petugas = false,
   catatan,
+  onLogout,
   children,
 }) {
   const halaman = petugas ? HALAMAN_PETUGAS : HALAMAN_PENGUNJUNG;
@@ -53,6 +53,18 @@ export default function Layout({
                   </NavLink>
                 </li>
               ))}
+
+              {petugas && (
+                <li>
+                  <button
+                    type="button"
+                    className="nav-tombol-keluar"
+                    onClick={onLogout}
+                  >
+                    Keluar
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
@@ -69,6 +81,7 @@ export default function Layout({
             QueueApp — reference implementation mata kuliah
             Web and Mobile Technology (BD323).
           </p>
+
           {catatan && <p>{catatan}</p>}
         </div>
       </footer>

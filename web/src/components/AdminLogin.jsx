@@ -5,12 +5,15 @@ export default function AdminLogin({ onLogin }) {
   const [password, setPassword] = useState('');
   const [pesan, setPesan] = useState('');
   const [kolomSalah, setKolomSalah] = useState('');
+  const [sibuk, setSibuk] = useState(false);
 
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+
+    if (sibuk) return;
 
     if (!email.trim()) {
       setPesan('Email wajib diisi.');
@@ -35,9 +38,19 @@ export default function AdminLogin({ onLogin }) {
 
     setPesan('');
     setKolomSalah('');
+    setSibuk(true);
 
-    // Autentikasi sungguhan belum diterapkan pada Minggu 07.
-    onLogin();
+    try {
+      await onLogin(email.trim(), password);
+    } catch (galat) {
+      if (galat.code === 'INVALID_CREDENTIALS') {
+        setPesan('Email atau password tidak valid.');
+      } else {
+        setPesan(galat.message || 'Login gagal. Silakan coba kembali.');
+      }
+    } finally {
+      setSibuk(false);
+    }
   }
 
   function handleEmailChange(event) {
@@ -91,6 +104,7 @@ export default function AdminLogin({ onLogin }) {
               className={
                 kolomSalah === 'email' ? 'login-input-salah' : ''
               }
+              disabled={sibuk}
             />
 
             <small id="contoh-email">
@@ -112,11 +126,16 @@ export default function AdminLogin({ onLogin }) {
               className={
                 kolomSalah === 'password' ? 'login-input-salah' : ''
               }
+              disabled={sibuk}
             />
           </div>
 
-          <button type="submit" className="login-tombol">
-            Masuk
+          <button
+            type="submit"
+            className="login-tombol"
+            disabled={sibuk}
+          >
+            {sibuk ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
       </section>
@@ -129,8 +148,8 @@ export default function AdminLogin({ onLogin }) {
 
         <p>
           Bila kredensial salah, sistem tidak memberi tahu bagian mana
-          yang keliru. Menyebutkan "email tidak terdaftar" akan
-          memberitahu penyerang bahwa email lainnya terdaftar.
+          yang keliru. Hal ini membantu mencegah pengungkapan informasi
+          mengenai akun yang terdaftar.
         </p>
       </section>
     </div>

@@ -1,265 +1,250 @@
 ﻿# QueueApp — Aplikasi Sistem Antrean
 
-QueueApp merupakan aplikasi sistem antrean yang dikembangkan menggunakan React, React Native, Expo, Node.js, Express, dan MySQL. Aplikasi ini dirancang untuk membantu pengunjung mengambil nomor antrean serta membantu petugas mengelola proses pelayanan melalui aplikasi web dan mobile.
+QueueApp merupakan aplikasi sistem antrean yang dikembangkan sebagai proyek praktikum Web dan Mobile Technology. Aplikasi ini dirancang untuk membantu pengunjung mengambil nomor antrean serta membantu petugas mengelola proses pelayanan melalui aplikasi web dan mobile.
+
+Proyek ini menggunakan React, React Native, Expo, Node.js, Express, dan MySQL. Pada pengembangan Week 13, sistem juga dilengkapi autentikasi menggunakan JSON Web Token (JWT) dan pembatasan hak akses berdasarkan peran pengguna.
 
 ## Fitur Utama
 
-- Menampilkan daftar dan status antrean.
-- Mengambil nomor antrean secara otomatis.
-- Menampilkan nomor antrean milik pengunjung.
-- Memanggil antrean berikutnya.
-- Menyelesaikan antrean yang sedang dilayani.
-- Mengelola data antrean melalui REST API.
-- Menyimpan data antrean secara terpusat pada database MySQL.
-- Menyimpan ID antrean pengunjung secara lokal menggunakan `localStorage` pada web.
-- Menyimpan ID antrean pengunjung menggunakan AsyncStorage pada mobile.
-- Menerapkan validasi request dan penanganan error pada backend.
-- Mengatur akses lintas origin menggunakan CORS untuk klien web.
+### Pengunjung
+- Melihat daftar antrean.
+- Mengambil nomor antrean.
+- Melihat status antrean.
+- Mengetahui nomor antrean yang sedang dilayani.
 
-**Catatan:** Week 08 merupakan checkpoint Web MVP berbasis frontend. Pada Week 09, backend mulai dikembangkan menggunakan Node.js dan Express. Week 10 melanjutkan pengembangan dengan integrasi database MySQL. Pada Week 11, REST API diselesaikan dan frontend React dihubungkan dengan backend. Pada Week 12, aplikasi mobile dikembangkan menggunakan React Native dan Expo. Kedua aplikasi menggunakan backend REST API dan database MySQL yang sama. Formulir login petugas masih berupa simulasi dan belum menggunakan autentikasi sungguhan.
+### Petugas
+- Login menggunakan email dan password.
+- Melihat daftar antrean.
+- Memanggil antrean berikutnya.
+- Menyelesaikan antrean.
+- Logout dari sistem.
+
+### Keamanan
+- Autentikasi menggunakan JWT.
+- Password diverifikasi menggunakan bcryptjs.
+- Pembatasan akses berdasarkan role pengguna.
+- Endpoint pengelolaan antrean dilindungi middleware autentikasi dan otorisasi.
+- Penanganan token tidak valid dan kedaluwarsa.
 
 ## Teknologi yang Digunakan
 
-### Frontend Web
-- React
-- Vite
-- JavaScript
-- HTML
-- CSS
-- React Router
-- localStorage
+| Bagian | Teknologi |
+|---|---|
+| Frontend Web | React dan Vite |
+| Frontend Mobile | React Native dan Expo |
+| Backend | Node.js dan Express |
+| Database | MySQL |
+| Database Driver | mysql2 |
+| Authentication | JSON Web Token |
+| Password Hashing | bcryptjs |
+| Container | Docker dan Docker Compose |
+| Version Control | Git dan GitHub |
 
-### Frontend Mobile
-- React Native
-- Expo SDK 57
-- React Navigation
-- AsyncStorage
-
-### Backend
-- Node.js
-- Express
-- MySQL2
-- CORS
-
-### Database dan Lingkungan Pengembangan
-- MySQL
-- Docker
-- Docker Compose
-- Git dan GitHub
-
-## Endpoint Backend
-
-Base URL API:
-
-`http://localhost:3001/api`
-
-Daftar endpoint:
-
-| Method | Endpoint | Fungsi |
-|---|---|---|
-| GET | `/api/health` | Memeriksa kondisi server. |
-| GET | `/api/queues` | Mengambil daftar antrean. |
-| POST | `/api/queues` | Membuat antrean baru. |
-| GET | `/api/queues/:id` | Mengambil detail antrean. |
-| PATCH | `/api/queues/:id` | Memperbarui status antrean. |
-| DELETE | `/api/queues/:id` | Menghapus antrean. |
-| POST | `/api/queues/next` | Memanggil antrean berikutnya. |
-| POST | `/api/queues/:id/complete` | Menyelesaikan antrean. |
-
-Filter daftar antrean dapat menggunakan query parameter:
-
-`GET /api/queues?status=WAITING`
-
-Status antrean yang didukung:
-- `WAITING`
-- `CALLED`
-- `COMPLETED`
-
-Dokumentasi lengkap mengenai request, response, validasi, dan kode error tersedia pada `docs/api.md`.
-
-**Catatan:** Backend menggunakan MySQL untuk menyimpan data antrean. Aplikasi web dan mobile berkomunikasi dengan backend melalui REST API. Login petugas masih berupa simulasi dan autentikasi JWT belum diterapkan.
-
-## Struktur Repository
+## Struktur Proyek
 
 ```text
 queueapp/
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       │   ├── authenticate.js
+│       │   ├── authorize.js
+│       │   └── validateLogin.js
+│       ├── routes/
+│       │   ├── authRoutes.js
+│       │   ├── queueRoutes.js
+│       │   └── index.js
+│       └── services/
+│           └── authService.js
+├── web/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── pages/
+│       ├── App.jsx
+│       ├── storage.js
+│       ├── useAuth.js
+│       └── useQueue.js
+├── mobile/
 ├── docs/
 │   ├── api.md
 │   ├── architecture.md
-│   ├── database.md
-│   ├── mobile-dev.md
-│   ├── requirements.md
-│   └── ui-flow.md
-├── mobile/
-│   ├── assets/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── screens/
-│   │   ├── queue.js
-│   │   ├── storage.js
-│   │   ├── theme.js
-│   │   └── useQueue.js
-│   ├── App.js
-│   ├── app.json
-│   ├── index.js
-│   └── package.json
-├── server/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── package.json
-│   └── package-lock.json
-├── web/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   ├── queue.js
-│   │   └── storage.js
-│   └── package.json
+│   └── security.md
+├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
-├── docker-compose.yml
-├── docker-compose.local.yml
 ├── MILESTONE.md
+├── CLAUDE.md
 └── README.md
 ```
 
-## Menjalankan Proyek
-
-### 1. Persiapan
+## Persyaratan Sistem
 
 Pastikan perangkat telah memiliki:
-- Git
-- Docker
-- Docker Compose
-- Node.js dan npm
+- Node.js dan npm.
+- Docker Desktop.
+- Git.
+- Browser modern.
 
-### 2. Clone Repository
+## Instalasi dan Menjalankan Proyek
+
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/ckevinland-beep/Aplikasi-Antrian.git
-cd Aplikasi-Antrian
+git clone https://github.com/ckevinland-beep/queueapp.git
+cd queueapp
 ```
 
-### 3. Konfigurasi Environment
+### 2. Konfigurasi Environment
 
-Buat file `.env` berdasarkan `.env.example`, kemudian sesuaikan konfigurasi database dan origin frontend.
+Salin file `.env.example` menjadi `.env`.
 
-Contoh konfigurasi origin frontend:
+Pada Windows PowerShell:
 
-```env
-WEB_ORIGIN=http://localhost:5173
+```powershell
+Copy-Item .env.example .env
 ```
 
-Jangan mengunggah file `.env` yang berisi konfigurasi rahasia ke repository.
+Sesuaikan konfigurasi database dan environment pada file `.env`.
 
-### 4. Menjalankan Docker Compose
+Pastikan `JWT_SECRET` diisi dengan secret yang kuat dan tidak menggunakan nilai contoh. Jangan membagikan file `.env` atau memasukkan secret ke repository.
+
+### 3. Menjalankan Docker
 
 ```bash
 docker compose up -d --build
 ```
 
-### 5. Memeriksa Container
+Periksa status container:
 
 ```bash
 docker compose ps
 ```
 
-### 6. Mengakses Aplikasi
+Periksa log server:
 
-- Frontend Web: `http://localhost:5173`
-- Backend API: `http://localhost:3001/api`
-- Health Check: `http://localhost:3001/api/health`
+```bash
+docker compose logs server
+```
 
-## Aturan Status Antrean
+### 4. Mengakses Aplikasi
 
-QueueApp menggunakan tiga status antrean:
-
-| Status | Keterangan |
+| Layanan | Alamat |
 |---|---|
-| WAITING | Antrean sedang menunggu. |
-| CALLED | Antrean sedang dipanggil petugas. |
-| COMPLETED | Antrean telah selesai dilayani. |
+| Web | http://localhost:5173 |
+| API | http://localhost:3001/api |
+| Health Check | http://localhost:3001/api/health |
 
-Perpindahan status yang diperbolehkan:
+Jika Vite menggunakan port alternatif, gunakan alamat lokal yang ditampilkan pada terminal.
 
-`WAITING → CALLED → COMPLETED`
+## Autentikasi dan Hak Akses
 
-Perubahan status yang tidak mengikuti urutan tersebut akan ditolak oleh server.
+Sistem menggunakan JWT untuk mengelola sesi login petugas.
 
-## Status Pengembangan
+Endpoint login:
 
-Pada Week 12, QueueApp telah dikembangkan dengan aplikasi mobile React Native dan Expo yang terhubung ke backend REST API yang sama dengan aplikasi web.
+```http
+POST /api/auth/login
+Content-Type: application/json
+```
 
-Backend menggunakan Node.js dan Express dengan koneksi database MySQL melalui connection pool. Struktur backend dipisahkan menjadi routes, controllers, services, konfigurasi, dan middleware.
+Contoh request:
 
-REST API menyediakan endpoint untuk health check serta operasi membaca, membuat, memperbarui, memanggil, menyelesaikan, dan menghapus antrean.
+```json
+{
+  "email": "admin@queueapp.test",
+  "password": "admin123"
+}
+```
 
-Validasi request dan penanganan error terpusat telah diterapkan. Konfigurasi CORS digunakan untuk mengatur akses dari frontend web berbasis browser. Aplikasi React Native native tidak memerlukan penambahan origin ke konfigurasi CORS.
+Login berhasil akan menghasilkan token dan informasi pengguna.
 
-Database MySQL menjadi penyimpanan utama data antrean. `localStorage` pada web dan AsyncStorage pada mobile digunakan untuk menyimpan ID antrean milik pengunjung agar dapat ditemukan kembali.
+Sistem memiliki dua peran:
 
-Autentikasi dan otorisasi petugas secara sungguhan, termasuk JWT, belum diterapkan dan masih menjadi batasan sistem.
+| Role | Hak Akses |
+|---|---|
+| ADMIN | Mengelola antrean dan mengakses dashboard petugas |
+| USER | Tidak memiliki akses ke fitur pengelolaan antrean |
 
-Dokumentasi kontrak API tersedia pada `docs/api.md`, panduan pengembangan mobile pada `docs/mobile-dev.md`, sedangkan penjelasan arsitektur tersedia pada `docs/architecture.md`.
+Endpoint pengelolaan antrean memerlukan token dengan role ADMIN.
+
+## Daftar Endpoint API
+
+| Method | Endpoint | Akses |
+|---|---|---|
+| GET | `/api/health` | Publik |
+| POST | `/api/auth/login` | Publik |
+| GET | `/api/queues` | Publik |
+| POST | `/api/queues` | Publik |
+| GET | `/api/queues/:id` | Publik |
+| POST | `/api/queues/next` | ADMIN |
+| PATCH | `/api/queues/:id` | ADMIN |
+| DELETE | `/api/queues/:id` | ADMIN |
+| POST | `/api/queues/:id/complete` | ADMIN |
+
+Endpoint yang memerlukan autentikasi menggunakan header:
+
+```http
+Authorization: Bearer <token>
+```
+
+Dokumentasi API lebih lengkap tersedia pada `docs/api.md`.
+
+## Akun Pengujian
+
+Akun berikut digunakan untuk pengujian autentikasi pada lingkungan praktikum:
+
+| Role | Email | Password |
+|---|---|---|
+| ADMIN | admin@queueapp.test | admin123 |
+| USER | petugas@queueapp.test | petugas123 |
+
+**Catatan:** Akun tersebut hanya untuk pengujian lokal, bukan untuk penggunaan produksi.
+
+## Pengujian
+
+Pengujian Week 13 mencakup:
+
+- Login dengan kredensial ADMIN yang benar.
+- Penolakan login dengan password salah.
+- Penolakan akses dashboard untuk pengguna non-ADMIN.
+- Pengalihan ke halaman login ketika dashboard diakses tanpa sesi.
+- Penghapusan sesi ketika logout.
+- Penolakan permintaan API tanpa token (401).
+- Penolakan permintaan API dengan role yang tidak sesuai (403).
+- Keberhasilan akses endpoint terlindungi menggunakan token ADMIN.
 
 ## Dokumentasi
 
-- `README.md`: Informasi umum dan panduan menjalankan proyek.
-- `MILESTONE.md`: Catatan perkembangan dan pencapaian setiap minggu.
-- `docs/api.md`: Dokumentasi kontrak REST API.
-- `docs/mobile-dev.md`: Panduan pengembangan dan pengujian aplikasi mobile.
-- `docs/architecture.md`: Dokumentasi arsitektur aplikasi.
-- `docs/database.md`: Dokumentasi struktur database.
-- `docs/requirements.md`: Dokumentasi kebutuhan sistem.
-- `docs/ui-flow.md`: Dokumentasi alur antarmuka pengguna.
+Dokumentasi tambahan tersedia pada folder `docs/`:
 
-## Aplikasi Mobile
+- `docs/api.md` — dokumentasi endpoint API.
+- `docs/architecture.md` — penjelasan arsitektur aplikasi.
+- `docs/security.md` — penjelasan autentikasi, otorisasi, dan keamanan aplikasi.
 
-QueueApp menyediakan aplikasi mobile untuk pengunjung menggunakan React Native dan Expo SDK 57.
+## Pengembangan
 
-### Fitur Mobile
+QueueApp dikembangkan secara bertahap melalui beberapa minggu praktikum, meliputi:
 
-- Melihat antrean yang sedang dipanggil.
-- Melihat jumlah antrean menunggu dan selesai.
-- Mengambil nomor antrean baru.
-- Melihat status dan posisi antrean sendiri.
-- Mencari antrean menggunakan nomor antrean.
-- Menyimpan ID antrean secara lokal menggunakan AsyncStorage.
+- Pengembangan struktur dasar aplikasi.
+- Pembuatan antarmuka HTML dan CSS.
+- Integrasi React.
+- Pengembangan backend menggunakan Express.
+- Integrasi database MySQL.
+- Pengembangan REST API.
+- Integrasi aplikasi mobile menggunakan React Native dan Expo.
+- Integrasi frontend dan backend.
+- Implementasi autentikasi JWT dan otorisasi berbasis role.
 
-### Menjalankan Aplikasi Mobile
+## Catatan Keamanan
 
-Pastikan backend Docker Compose sudah berjalan. Kemudian buka terminal baru dan jalankan:
+QueueApp merupakan proyek pembelajaran dan masih memerlukan penguatan keamanan sebelum digunakan pada lingkungan produksi.
 
-```powershell
-cd mobile
-npm.cmd install
-npx.cmd expo start
-```
-
-Untuk menjalankan aplikasi pada perangkat fisik, pastikan komputer dan smartphone terhubung ke jaringan Wi-Fi yang sama. Konfigurasikan `EXPO_PUBLIC_API_URL` pada file `.env` mobile agar mengarah ke alamat IP komputer yang menjalankan backend.
-
-Untuk emulator Android, alamat host backend dapat menggunakan `10.0.2.2`.
-
-Jika konfigurasi environment berubah, mulai ulang Expo dengan cache dibersihkan:
-
-```powershell
-npx.cmd expo start -c
-```
-
-Panduan lebih lengkap mengenai konfigurasi jaringan, Expo Go, emulator, dan native build tersedia pada `docs/mobile-dev.md`.
-
-## Repository
-
-GitHub: https://github.com/ckevinland-beep/Aplikasi-Antrian
+Beberapa hal yang perlu diperhatikan:
+- Gunakan secret JWT yang kuat dan rahasia.
+- Gunakan HTTPS pada lingkungan produksi.
+- Terapkan penyimpanan token yang lebih aman, seperti cookie HttpOnly, Secure, dan SameSite sesuai kebutuhan.
+- Jangan menggunakan akun pengujian untuk penggunaan nyata.
+- Jangan menyimpan kredensial atau secret di repository.
