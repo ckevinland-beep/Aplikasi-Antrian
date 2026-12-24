@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "queueapp-server",
   "private": true,
   "version": "0.9.0",
@@ -6,7 +6,9 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1 tests/",
+    "test:watch": "node --test --watch --test-concurrency=1 tests/"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

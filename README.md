@@ -248,3 +248,37 @@ Beberapa hal yang perlu diperhatikan:
 - Terapkan penyimpanan token yang lebih aman, seperti cookie HttpOnly, Secure, dan SameSite sesuai kebutuhan.
 - Jangan menggunakan akun pengujian untuk penggunaan nyata.
 - Jangan menyimpan kredensial atau secret di repository.
+
+## Pengujian Week 14
+
+QueueApp memiliki pengujian otomatis pada tiga bagian aplikasi:
+
+- Server: 48 tes.
+- Web: 19 tes.
+- Mobile: 15 tes.
+
+Total terdapat 82 pengujian yang berhasil dilewati.
+
+### Menjalankan Pengujian
+
+Server:
+
+```bash
+docker compose exec server npm test
+```
+
+Web:
+
+```bash
+npm.cmd --prefix ./web test
+```
+
+Mobile:
+
+```bash
+npm.cmd --prefix ./mobile test
+```
+
+Dokumentasi:
+- [Dokumentasi Pengujian](./docs/testing.md)
+- [Dokumentasi Performance](./docs/performance.md)

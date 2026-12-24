@@ -1,4 +1,4 @@
-import mysql from 'mysql2/promise';
+﻿import mysql from 'mysql2/promise';
 import { config } from './index.js';
 
 // Maksimal koneksi database yang boleh digunakan bersamaan.
@@ -10,19 +10,14 @@ export async function connectDatabase() {
   pool = mysql.createPool({
     ...config.database,
 
-    // Izinkan pengambilan RSA public key untuk autentikasi MySQL lokal.
     allowPublicKeyRetrieval: true,
-
-    // Gunakan UTC agar waktu konsisten.
     timezone: 'Z',
 
-    // Pengaturan connection pool.
     connectionLimit: BATAS_KONEKSI,
     waitForConnections: true,
     queueLimit: 0,
   });
 
-  // Pastikan koneksi database benar-benar aktif.
   const koneksi = await pool.getConnection();
   await koneksi.ping();
   koneksi.release();
@@ -43,4 +38,16 @@ export function getPool() {
   }
 
   return pool;
+}
+
+// Menutup koneksi database setelah pengujian selesai.
+export async function closeDatabase() {
+  if (!pool) {
+    return;
+  }
+
+  const koneksi = pool;
+  pool = null;
+
+  await koneksi.end();
 }
