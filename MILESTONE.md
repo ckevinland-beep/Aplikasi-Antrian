@@ -91,3 +91,23 @@ Pengembangan berikutnya berfokus pada penyelesaian pengujian aplikasi mobile, pe
 ## Catatan
 
 Checklist menandai pekerjaan yang telah dilakukan berdasarkan implementasi dan pengujian yang sudah dikerjakan. Pekerjaan yang belum diverifikasi tetap ditandai belum selesai.
+## Week 14 - Testing & Performance
+
+### Pencapaian
+
+- Menambahkan pengujian otomatis server menggunakan Node.js Test Runner.
+- Menambahkan pengujian web menggunakan Vitest dan React Testing Library.
+- Menambahkan pengujian mobile menggunakan Jest, jest-expo, dan React Native Testing Library.
+- Mencapai 48 tes server, 19 tes web, dan 15 tes mobile.
+- Total 82 pengujian berhasil.
+- Mengoptimalkan fungsi `callNext()` menggunakan UNION ALL.
+- Mengurangi jumlah query SQL pada alur sukses dari lima menjadi tiga.
+
+### Dokumentasi
+
+- `docs/testing.md`
+- `docs/performance.md`
+
+### Status
+
+Pengujian Week 14 berhasil diselesaikan.
