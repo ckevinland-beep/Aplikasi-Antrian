@@ -23,6 +23,10 @@ export const config = Object.freeze({
     // Port server di dalam container.
     port: angka(process.env.PORT, 3000),
 
+    // Konfigurasi JWT.
+    jwtSecret: wajib('JWT_SECRET'),
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
+
     // Konfigurasi koneksi database MySQL.
     database: Object.freeze({
         host: process.env.DB_HOST || 'localhost',
@@ -41,4 +45,3 @@ export const config = Object.freeze({
             .filter(Boolean)
     ),
 });
-

@@ -16,19 +16,43 @@ import {
   validateQueueBody,
 } from '../middleware/validateQueue.js';
 
+import { authenticate } from '../middleware/authenticate.js';
+import { authorize } from '../middleware/authorize.js';
+
 export const queueRoutes = Router();
 
-/* Aksi petugas: panggil antrean berikutnya. */
-queueRoutes.post('/next', postCallNext);
+/* Middleware khusus petugas ADMIN. */
+const penjagaPetugas = [authenticate, authorize('ADMIN')];
 
-/* Daftar dan pembuatan antrean. */
+/* Aksi petugas: panggil antrean berikutnya. */
+queueRoutes.post('/next', ...penjagaPetugas, postCallNext);
+
+/* Daftar dan pembuatan antrean tetap publik. */
 queueRoutes.get('/', validateQueueQuery, getQueues);
 queueRoutes.post('/', postQueue);
 
 /* Operasi berdasarkan ID antrean. */
 queueRoutes.get('/:id', validateQueueId, getQueue);
-queueRoutes.patch('/:id', validateQueueId, validateQueueBody, patchQueue);
-queueRoutes.delete('/:id', validateQueueId, deleteQueueById);
+
+queueRoutes.patch(
+  '/:id',
+  ...penjagaPetugas,
+  validateQueueId,
+  validateQueueBody,
+  patchQueue
+);
+
+queueRoutes.delete(
+  '/:id',
+  ...penjagaPetugas,
+  validateQueueId,
+  deleteQueueById
+);
 
 /* Menyelesaikan antrean yang sedang dipanggil. */
-queueRoutes.post('/:id/complete', validateQueueId, postComplete);
+queueRoutes.post(
+  '/:id/complete',
+  ...penjagaPetugas,
+  validateQueueId,
+  postComplete
+);

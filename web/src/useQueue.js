@@ -14,7 +14,7 @@ import {
   selesaikanAntrean,
 } from './api/queueApi.js';
 
-export function useQueue() {
+export function useQueue(onUnauthorized = () => {}) {
   const [muatan, setMuatan] = useState({
     status: 'memuat',
     antrean: [],
@@ -64,19 +64,32 @@ export function useQueue() {
       hasil = await aksi();
     } catch (galat) {
       setPesan(galat.message);
+
+      if (
+        [
+          'UNAUTHENTICATED',
+          'TOKEN_EXPIRED',
+          'INVALID_TOKEN',
+        ].includes(galat.code)
+      ) {
+        onUnauthorized();
+      }
     }
 
     try {
+      const antrean = await ambilDaftarAntrean();
+
       setMuatan({
         status: 'siap',
-        antrean: await ambilDaftarAntrean(),
+        antrean,
         galat: null,
       });
     } catch {
-      // Gagal menyegarkan daftar tidak membatalkan aksi yang berhasil.
+      // Gagal menyegarkan daftar tidak membatalkan aksi.
     }
 
     setSibuk(false);
+
     return hasil;
   }
 
@@ -108,14 +121,13 @@ export function useQueue() {
 
     pesan,
     sibuk,
-
     muatUlang,
     ambilNomor,
 
-    panggilBerikutnya: () =>
-      jalankan(() => panggilAntreanBerikutnya()),
+    panggilBerikutnya: (token) =>
+      jalankan(() => panggilAntreanBerikutnya(token)),
 
-    selesaikan: (id) =>
-      jalankan(() => selesaikanAntrean(id)),
+    selesaikan: (id, token) =>
+      jalankan(() => selesaikanAntrean(id, token)),
   };
 }

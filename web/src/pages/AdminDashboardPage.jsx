@@ -14,12 +14,14 @@ export default function AdminDashboardPage({
   onPanggil,
   onSelesaikan,
   onMuatUlang,
+  onLogout,
 }) {
   return (
     <Layout
       judul="Dashboard Petugas"
       petugas
-      catatan="Minggu 11: petugas melihat dan mengelola antrean melalui REST API; perubahan status disimpan di database MySQL."
+      onLogout={onLogout}
+      catatan="Minggu 13: dashboard petugas dilindungi autentikasi JWT dan otorisasi berbasis peran ADMIN."
     >
       <DataState
         status={status}

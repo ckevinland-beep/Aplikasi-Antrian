@@ -10,6 +10,9 @@ export async function connectDatabase() {
   pool = mysql.createPool({
     ...config.database,
 
+    // Izinkan pengambilan RSA public key untuk autentikasi MySQL lokal.
+    allowPublicKeyRetrieval: true,
+
     // Gunakan UTC agar waktu konsisten.
     timezone: 'Z',
 

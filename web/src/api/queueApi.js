@@ -1,13 +1,5 @@
-/* =============================================================================
-   queueApi.js — satu-satunya pintu ke data antrean
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api';
 
-   Seluruh operasi antrean sekarang dikirim ke REST API.
-   ============================================================================= */
-
-const API_URL =
-  import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api';
-
-/* Bentuk galat yang konsisten untuk seluruh operasi API. */
 export class GalatApi extends Error {
   constructor(code, message) {
     super(message);
@@ -16,14 +8,22 @@ export class GalatApi extends Error {
   }
 }
 
-/* Mengirim permintaan ke server dan membaca respons API. */
-async function permintaan(alamat, opsi = {}) {
+async function permintaan(alamat, opsi = {}, token = null) {
   let response;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    ...opsi.headers,
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
 
   try {
     response = await fetch(API_URL + alamat, {
-      headers: { 'Content-Type': 'application/json' },
       ...opsi,
+      headers,
     });
   } catch {
     throw new GalatApi(
@@ -47,22 +47,38 @@ async function permintaan(alamat, opsi = {}) {
   return isi?.data;
 }
 
-/* GET /api/queues — mengambil seluruh daftar antrean. */
+// Autentikasi petugas
+export function masukPetugas(email, password) {
+  return permintaan('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+// Endpoint publik
 export function ambilDaftarAntrean() {
   return permintaan('/queues');
 }
 
-/* POST /api/queues — membuat nomor antrean baru. */
 export function buatAntrean() {
-  return permintaan('/queues', { method: 'POST' });
+  return permintaan('/queues', {
+    method: 'POST',
+  });
 }
 
-/* POST /api/queues/next — memanggil antrean berikutnya. */
-export function panggilAntreanBerikutnya() {
-  return permintaan('/queues/next', { method: 'POST' });
+// Endpoint khusus ADMIN
+export function panggilAntreanBerikutnya(token) {
+  return permintaan(
+    '/queues/next',
+    { method: 'POST' },
+    token,
+  );
 }
 
-/* POST /api/queues/:id/complete — menyelesaikan antrean. */
-export function selesaikanAntrean(id) {
-  return permintaan(`/queues/${id}/complete`, { method: 'POST' });
+export function selesaikanAntrean(id, token) {
+  return permintaan(
+    `/queues/${id}/complete`,
+    { method: 'POST' },
+    token,
+  );
 }
